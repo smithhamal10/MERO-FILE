@@ -1,73 +1,127 @@
 
-// ==========================
-// MERO FILE JAVASCRIPT
-// ==========================
-
-const menuToggle = document.getElementById("menuToggle");
-const navMenu = document.getElementById("navMenu");
-
-
-// MOBILE NAVIGATION SLIDER
-
-menuToggle.addEventListener("click", function () {
-
-    navMenu.classList.toggle("show");
-
-    const isOpen = navMenu.classList.contains("show");
-
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-
-});
-
-
-// CLOSE MENU AFTER CLICKING A LINK
-
-const navLinks = document.querySelectorAll(".nav-link");
-
-navLinks.forEach(function (link) {
-
-    link.addEventListener("click", function () {
-
-        navMenu.classList.remove("show");
-
-        menuToggle.textContent = "☰";
-
-        menuToggle.setAttribute("aria-expanded", "false");
-
-        navLinks.forEach(function (item) {
-            item.classList.remove("active");
-        });
-
-        link.classList.add("active");
-
-    });
-
-});
+// =========================================
+// MERO FILE - JAVASCRIPT
+// =========================================
 
 
 // AUTOMATIC COPYRIGHT YEAR
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
 
 
-// CLOSE MENU WHEN CLICKING OUTSIDE
+// MOBILE NAVIGATION MENU
 
-document.addEventListener("click", function (event) {
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
 
-    if (
-        !navMenu.contains(event.target) &&
-        !menuToggle.contains(event.target)
-    ) {
+if (menuToggle && navMenu) {
 
-        navMenu.classList.remove("show");
+    // Open and close menu
+    menuToggle.addEventListener("click", () => {
 
-        menuToggle.textContent = "☰";
+        const isOpen = navMenu.classList.toggle("show");
 
-        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
 
-    }
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
 
-});
+    });
+
+
+    // Close menu after clicking a link
+    navMenu.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            navMenu.classList.remove("show");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+            menuToggle.setAttribute(
+                "aria-label",
+                "Open navigation menu"
+            );
+
+        });
+
+    });
+
+
+    // Close menu when clicking outside
+    document.addEventListener("click", event => {
+
+        if (
+            !navMenu.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+
+            navMenu.classList.remove("show");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        }
+
+    });
+
+
+    // Close mobile menu on desktop resize
+    window.addEventListener("resize", () => {
+
+        if (window.innerWidth > 700) {
+
+            navMenu.classList.remove("show");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        }
+
+    });
+
+}
+
+
+// ACTIVE NAVIGATION WHILE SCROLLING
+
+const sections = document.querySelectorAll("main section[id]");
+const allNavLinks = document.querySelectorAll(".nav-link");
+
+function updateActiveNavigation() {
+
+    let currentSection = "home";
+
+    sections.forEach(section => {
+
+        if (window.scrollY >= section.offsetTop - 150) {
+            currentSection = section.id;
+        }
+
+    });
+
+    allNavLinks.forEach(link => {
+
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${currentSection}`
+        );
+
+    });
+
+}
+
+window.addEventListener(
+    "scroll",
+    updateActiveNavigation,
+    { passive: true }
+);
+
+updateActiveNavigation();
