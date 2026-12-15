@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | MERO FILE</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="auth-navbar">
+        <a href="home.html" class="brand">
+            <img src="logo.svg" alt="MERO FILE Logo">
+            <span>MERO <strong>FILE</strong></span>
+        </a>
+        <a href="home.html" class="back-home">← Back to Home</a>
+    </header>
+
+    <main class="auth-container">
+
+        <section class="auth-visual">
+            <div class="visual-content">
+                <span class="eyebrow">WELCOME BACK</span>
+                <h1>Your documents.<br>One secure place.</h1>
+                <p>Access your digital document space and keep everything organized with MERO FILE.</p>
+                <div class="visual-decoration">MF</div>
+            </div>
+        </section>
+
+        <section class="auth-form-section">
+            <div class="auth-card">
+
+                <div class="mobile-logo">
+                    <img src="logo.svg" alt="MERO FILE">
+                </div>
+
+                <span class="eyebrow">YOUR ACCOUNT</span>
+                <h2>Welcome back!</h2>
+                <p class="subtitle">Please enter your details to sign in.</p>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                               placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-field">
+                            <input type="password" id="password"
+                                   placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password"
+                                    data-target="password">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember">
+                            <input type="checkbox" id="remember">
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-button">
+                        Sign In →
+                    </button>
+
+                    <p id="loginMessage" class="form-message"></p>
+
+                </form>
+
+                <p class="switch-auth">
+                    Don't have an account?
+                    <a href="register.html">Create account</a>
+                </p>
+
+                <p class="terms">© 2026 MERO FILE. All rights reserved.</p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="auth.js"></script>
+</body>
+</html>

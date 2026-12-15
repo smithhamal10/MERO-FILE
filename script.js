@@ -125,3 +125,93 @@ window.addEventListener(
 );
 
 updateActiveNavigation();
+
+//login and registeration
+
+
+// MERO FILE - Frontend Authentication UI
+
+// Show / hide password
+document.querySelectorAll('.toggle-password').forEach(button => {
+    button.addEventListener('click', () => {
+        const input = document.getElementById(button.dataset.target);
+
+        if (!input) return;
+
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        button.textContent = isPassword ? 'Hide' : 'Show';
+    });
+});
+
+// Login form demonstration
+const loginForm = document.getElementById('loginForm');
+
+if (loginForm) {
+    loginForm.addEventListener('submit', event => {
+        event.preventDefault();
+
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const message = document.getElementById('loginMessage');
+
+        if (!email || !password) {
+            showMessage(message, 'Please complete all fields.', 'error');
+            return;
+        }
+
+        showMessage(
+            message,
+            'Frontend demo only. Backend login will be connected later.',
+            'success'
+        );
+    });
+}
+
+// Registration form demonstration
+const registerForm = document.getElementById('registerForm');
+
+if (registerForm) {
+    registerForm.addEventListener('submit', event => {
+        event.preventDefault();
+
+        const name = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('registerEmail').value.trim();
+        const password = document.getElementById('registerPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const terms = document.getElementById('agreeTerms').checked;
+        const message = document.getElementById('registerMessage');
+
+        if (!name || !email || !password || !confirmPassword) {
+            showMessage(message, 'Please complete all fields.', 'error');
+            return;
+        }
+
+        if (password.length < 8) {
+            showMessage(message, 'Password must be at least 8 characters.', 'error');
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            showMessage(message, 'Passwords do not match.', 'error');
+            return;
+        }
+
+        if (!terms) {
+            showMessage(message, 'Please accept the Terms and Privacy Policy.', 'error');
+            return;
+        }
+
+        showMessage(
+            message,
+            'Registration UI successful! Backend will be connected later.',
+            'success'
+        );
+    });
+}
+
+function showMessage(element, message, type) {
+    element.textContent = message;
+    element.className = 'form-message ' + type;
+}
+

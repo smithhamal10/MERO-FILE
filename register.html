@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | MERO FILE</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="auth-navbar">
+        <a href="home.html" class="brand">
+            <img src="logo.svg" alt="MERO FILE Logo">
+            <span>MERO <strong>FILE</strong></span>
+        </a>
+        <a href="home.html" class="back-home">← Back to Home</a>
+    </header>
+
+    <main class="auth-container">
+
+        <section class="auth-visual">
+            <div class="visual-content">
+                <span class="eyebrow">JOIN MERO FILE</span>
+                <h1>Start your<br>digital journey.</h1>
+                <p>Create your account and experience a smarter way to organize your documents.</p>
+                <div class="visual-decoration">MF</div>
+            </div>
+        </section>
+
+        <section class="auth-form-section">
+            <div class="auth-card">
+
+                <div class="mobile-logo">
+                    <img src="logo.svg" alt="MERO FILE">
+                </div>
+
+                <span class="eyebrow">GET STARTED</span>
+                <h2>Create an account</h2>
+                <p class="subtitle">Fill in your details to get started.</p>
+
+                <form id="registerForm">
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName"
+                               placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerEmail">Email Address</label>
+                        <input type="email" id="registerEmail"
+                               placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <div class="password-field">
+                            <input type="password" id="registerPassword"
+                                   placeholder="Minimum 8 characters" minlength="8" required>
+                            <button type="button" class="toggle-password"
+                                    data-target="registerPassword">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="password-field">
+                            <input type="password" id="confirmPassword"
+                                   placeholder="Re-enter your password" required>
+                            <button type="button" class="toggle-password"
+                                    data-target="confirmPassword">Show</button>
+                        </div>
+                    </div>
+
+                    <label class="terms-check">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span>I agree to the Terms of Service and Privacy Policy.</span>
+                    </label>
+
+                    <button type="submit" class="auth-button">
+                        Create Account →
+                    </button>
+
+                    <p id="registerMessage" class="form-message"></p>
+
+                </form>
+
+                <p class="switch-auth">
+                    Already have an account?
+                    <a href="login.html">Sign in</a>
+                </p>
+
+                <p class="terms">© 2026 MERO FILE. All rights reserved.</p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="auth.js"></script>
+</body>
+</html>
